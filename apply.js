@@ -81,10 +81,17 @@
       return;
     }
     // Any other email opens the agent portal (prototype — stored in this tab only, nothing sent).
+    const agent = window.REM_DEMO && REM_DEMO.agent;
     const local = em.trim().split('@')[0].split(/[._+-]/)[0] || 'Agent';
-    const name = local.charAt(0).toUpperCase() + local.slice(1).toLowerCase();
+    const name = agent && em.trim().toLowerCase() === agent.email ? agent.name : local.charAt(0).toUpperCase() + local.slice(1).toLowerCase();
     try { sessionStorage.setItem('rc-agent-session', JSON.stringify({ email: em.trim(), name, at: Date.now() })); } catch (err) {}
     busy(f.querySelector('.submit'), 600, () => { location.href = 'agent/index.html'; });
+  });
+  // Demo agent: fill the form and sign in (prototype only)
+  $('#fillAgentDemo')?.addEventListener('click', () => {
+    const a = window.REM_DEMO && REM_DEMO.agent; if (!a) return;
+    forms.login.email.value = a.email; forms.login.pw.value = a.password;
+    forms.login.requestSubmit();
   });
   $('#forgot').addEventListener('click', e => { e.preventDefault(); $('#forgotNote').classList.add('show'); });
 

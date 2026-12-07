@@ -7,5 +7,11 @@ window.REM_DEMO = {
     password: "RemDemo#2026",
     name: "Rem SuperAdmin",
     role: "SUPER_ADMIN"
+  },
+  // Demo agent for the agent portal (apply.html sign-in).
+  agent: {
+    email: "mikias.agent@example.com",
+    password: "Agent2026",
+    name: "Mikias"
   }
 };
