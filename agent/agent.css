@@ -1,0 +1,76 @@
+/* RemConnect Agent portal — additions on top of the admin design system */
+
+/* hero greeting row with avatar */
+.ag-hello { display: flex; align-items: center; gap: 16px; }
+.ag-hello .big-av { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; flex: none; font: 800 22px "Manrope", sans-serif; color: #fff; background: linear-gradient(135deg, var(--blue-2), var(--navy-2)); box-shadow: 0 0 0 4px var(--card), 0 10px 24px rgba(12, 32, 70, .15); }
+
+/* speed-test banner */
+.speed { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 20px; margin-bottom: 18px; background: linear-gradient(120deg, var(--navy), var(--navy-2) 55%, var(--blue)); color: #fff; box-shadow: var(--shadow-sm); }
+.speed .sp-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, .14); }
+.speed b { display: flex; align-items: center; gap: 12px; font: 700 15.5px "Manrope", sans-serif; }
+.speed small { display: block; margin-top: 3px; font-size: 13px; color: #c7d8f2; }
+.sp-dots { display: inline-flex; gap: 5px; }
+.sp-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
+.sp-dots i.on { background: #67e4b6; box-shadow: 0 0 0 3px rgba(103, 228, 182, .2); }
+.speed .btn-pill { background: #fff; color: var(--navy); box-shadow: none; }
+.speed .btn-pill[disabled] { opacity: .7; }
+.speed.testing .sp-ic { animation: spPulse 1s ease-in-out infinite; }
+@keyframes spPulse { 50% { background: rgba(255, 255, 255, .3); } }
+
+/* needs attention */
+.attn { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.attn a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow-sm); color: var(--text); text-decoration: none; border-left: 4px solid #f5b301; transition: transform .15s; }
+.attn a:hover { transform: translateY(-2px); }
+.attn .n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #fdf3e1; color: #c27c0e; font: 800 14px "Manrope", sans-serif; }
+[data-theme="dark"] .attn .n { background: rgba(217, 146, 17, .2); }
+.attn b { display: block; font-size: 14px; }
+.attn small { font-size: 12.5px; color: var(--muted); }
+.attn .go { margin-left: auto; color: var(--blue); font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+/* lists */
+.ag-list { display: grid; gap: 8px; }
+.ag-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--card-soft); }
+.ag-row .ai { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--card); color: var(--blue); }
+.ag-row b { display: block; font-size: 13.5px; color: var(--text); }
+.ag-row small { display: block; font-size: 12px; color: var(--muted); }
+.ag-row .act-btn { height: 30px; }
+
+/* course + assessment cards reuse admin cards; status chips */
+.state { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--chip); color: var(--muted); }
+.state.prog { background: var(--surface-blue); color: var(--blue); }
+.state.done { background: #e3f6ee; color: var(--green); }
+[data-theme="dark"] .state.done { background: rgba(27, 157, 117, .18); }
+
+/* certificate preview (locked) */
+.cert-lock { position: relative; border-radius: 22px; padding: 26px; overflow: hidden; color: #fff; background: linear-gradient(150deg, #1c2c4f, #0b1b3a 60%, #050c1c); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+.cert-lock::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; border: 28px solid rgba(255, 255, 255, .05); }
+.cert-lock small { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #8cc2ff; }
+.cert-lock h3 { font-size: 22px; margin-top: 8px; }
+.cert-lock p { margin: 6px 0 0; color: #b9cbea; font-size: 13.5px; }
+.cert-lock .lock-badge { align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, .12); font-size: 12.5px; font-weight: 700; }
+
+/* speed test history bars */
+.sp-hist { display: flex; align-items: flex-end; gap: 6px; height: 150px; padding: 8px 0 22px; position: relative; }
+.sp-hist div { flex: 1; position: relative; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #60a5fa, var(--blue)); min-height: 6px; }
+.sp-hist div.bad { background: linear-gradient(180deg, #ff9b9b, #e5484d); }
+.sp-hist div span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.sp-hist div:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--navy); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 7px; }
+
+/* opportunity empty-state steps */
+.unlock { display: grid; gap: 10px; counter-reset: s; }
+.unlock li { list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--card-soft); }
+.unlock li::before { counter-increment: s; content: counter(s); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--muted); font: 800 13px "Manrope", sans-serif; }
+.unlock li.ok::before { content: "✓"; background: var(--green); color: #fff; }
+.unlock b { font-size: 14px; color: var(--text); }
+.unlock small { display: block; font-size: 12.5px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .speed { grid-template-columns: auto minmax(0, 1fr); }
+  .speed > :last-child { grid-column: 1 / -1; justify-self: start; }
+  .ag-hello .big-av { width: 48px; height: 48px; font-size: 18px; }
+}
+@media (max-width: 560px) {
+  .speed { grid-template-columns: minmax(0, 1fr); }
+  .speed .sp-ic { display: none; }
+  .speed b { flex-wrap: wrap; row-gap: 6px; }
+}

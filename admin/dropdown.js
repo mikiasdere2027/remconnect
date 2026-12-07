@@ -112,7 +112,7 @@
   addEventListener('resize', () => open && closeMenu(open));
 
   // enhance now and whenever screens re-render or dialogs open
-  const run = () => document.querySelectorAll('#content select:not([data-enh]), .sc-modal select:not([data-enh])').forEach(enhance);
+  const run = () => document.querySelectorAll('#content select:not([data-enh]), .sc-modal select:not([data-enh]), .drawer select:not([data-enh])').forEach(enhance);
   // runs right after each DOM change (already-enhanced selects are skipped, so this settles immediately)
   new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();

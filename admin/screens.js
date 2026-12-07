@@ -673,5 +673,6 @@ window.RC_SCREENS = function (h) {
     }
   }
 
-  return { views: { profile, security, admins, applications, agents, roles, bank, screening, courses, tracks, connections, netsettings }, handle };
+  return { views: { profile, security, admins, applications, agents, roles, bank, screening, courses, tracks, connections, netsettings }, handle,
+    ui: { ic, esc, av, head, btn, fld, area, sel, stPill, empty, modal, confirmBox, drawer, closeDrawer } };
 };

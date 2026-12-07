@@ -6,9 +6,9 @@
   const forms = { signup: $('#signup'), login: $('#login'), step2: $('#step2') };
   const done = $('#done');
   const SIDE = {
-    signup: ['Start your path to a <span>global team.</span>', 'We train you, certify you, and match you with international teams — free to apply, free to train.', 'Apply — RemConnect'],
-    login: ['Pick up <span>where you left off.</span>', 'Check your application, continue training, or open your agent portal.', 'Sign in — RemConnect'],
-    step2: ['Almost <span>there.</span>', 'Five quick parts and your application is in. Here’s what happens after you submit.', 'Your application — RemConnect']
+    signup: ['Start your path to a <span>global team.</span>', 'Free to apply, free to train.', 'Apply — RemConnect'],
+    login: ['Pick up <span>where you left off.</span>', 'Continue your application.', 'Sign in — RemConnect'],
+    step2: ['Almost <span>there.</span>', 'What happens after you submit:', 'Your application — RemConnect']
   };
   const app = { email: '', resume: null, noResume: false, voice: null, voiceLater: false, answers: {} };
 
@@ -48,38 +48,22 @@
   const showDone = (title, html) => { Object.values(forms).forEach(f => { f.hidden = true; }); done.hidden = false; $('#doneTitle').textContent = title; $('#doneText').innerHTML = html; };
 
   /* ---------------- step 1: create account ---------------- */
-  const pw = $('#su-pw'), pw2 = $('#su-pw2'), meter = $('.strength'), LBL = ['—', 'Weak', 'Fair', 'Good', 'Strong'];
-  function strength(v) {
-    let s = 0;
-    if (v.length >= 8) s++;
-    if (/\d/.test(v)) s++;
-    if (/[a-z]/.test(v) && /[A-Z]/.test(v)) s++;
-    if (/[^A-Za-z0-9]/.test(v) || v.length >= 12) s++;
-    return v ? Math.max(1, s) : 0;
-  }
-  pw.addEventListener('input', () => {
-    const v = pw.value, lv = strength(v);
-    meter.dataset.lv = lv; meter.querySelector('b').textContent = LBL[lv];
-    $('[data-rule="len"]').classList.toggle('met', v.length >= 8);
-    $('[data-rule="num"]').classList.toggle('met', /\d/.test(v));
-    if (pw2.value) setMsg(forms.signup, 'pw2', pw2.value === v ? '' : 'Passwords don’t match yet.', pw2.value === v);
-  });
-  pw2.addEventListener('input', () => setMsg(forms.signup, 'pw2', pw2.value && pw2.value !== pw.value ? 'Passwords don’t match yet.' : '', pw2.value && pw2.value === pw.value));
-  forms.signup.email.addEventListener('blur', e => { if (e.target.value) setMsg(forms.signup, 'email', emailOk(e.target.value) ? '' : 'Enter a valid email address.', emailOk(e.target.value)); });
+  const pw = $('#su-pw');
+  // Keep it calm: no live checks while typing; errors appear on submit and clear as soon as the field is edited.
+  forms.signup.addEventListener('input', e => { const box = e.target.closest('.fld'); if (box?.classList.contains('err')) setMsg(forms.signup, box.dataset.f, '', false); });
 
   forms.signup.addEventListener('submit', e => {
     e.preventDefault();
     const f = forms.signup, em = f.email.value, p = pw.value;
     const errs = {
       email: !em ? 'Enter your email address.' : !emailOk(em) ? 'Enter a valid email address.' : '',
-      pw: !p ? 'Create a password.' : p.length < 8 || !/\d/.test(p) ? 'Use 8+ characters with at least one number.' : '',
-      pw2: !pw2.value ? 'Re-enter your password.' : pw2.value !== p ? 'Passwords don’t match.' : ''
+      pw: !p ? 'Create a password.' : p.length < 8 || !/\d/.test(p) ? 'Use 8+ characters with at least one number.' : ''
     };
     Object.entries(errs).forEach(([k, v]) => setMsg(f, k, v, !v));
     const first = Object.keys(errs).find(k => errs[k]);
     if (first) { f.querySelector(`[data-f="${first}"] input`).focus(); return; }
     app.email = em.trim();
-    busy(f.querySelector('.submit'), 600, () => { f.reset(); meter.dataset.lv = 0; show('step2', true); });
+    busy(f.querySelector('.submit'), 600, () => { f.reset(); show('step2', true); });
   });
 
   /* ---------------- sign in ---------------- */
@@ -90,7 +74,17 @@
     Object.entries(errs).forEach(([k, v]) => setMsg(f, k, v, !v));
     const first = Object.keys(errs).find(k => errs[k]);
     if (first) { f.querySelector(`[data-f="${first}"] input`).focus(); return; }
-    busy(f.querySelector('.submit'), 600, () => { f.reset(); showDone('Welcome back.', 'On the live site you’d now land in your application or agent portal.<br><small>Prototype — you weren’t actually signed in and nothing was sent.</small>'); });
+    const demo = window.REM_DEMO && REM_DEMO.account;
+    if (demo && em.trim().toLowerCase() === demo.email && f.pw.value === demo.password) {
+      try { sessionStorage.setItem('rc-admin-session', JSON.stringify({ email: demo.email, name: demo.name, role: demo.role, at: Date.now() })); } catch (err) {}
+      busy(f.querySelector('.submit'), 500, () => { location.href = 'admin/index.html'; });
+      return;
+    }
+    // Any other email opens the agent portal (prototype — stored in this tab only, nothing sent).
+    const local = em.trim().split('@')[0].split(/[._+-]/)[0] || 'Agent';
+    const name = local.charAt(0).toUpperCase() + local.slice(1).toLowerCase();
+    try { sessionStorage.setItem('rc-agent-session', JSON.stringify({ email: em.trim(), name, at: Date.now() })); } catch (err) {}
+    busy(f.querySelector('.submit'), 600, () => { location.href = 'agent/index.html'; });
   });
   $('#forgot').addEventListener('click', e => { e.preventDefault(); $('#forgotNote').classList.add('show'); });
 

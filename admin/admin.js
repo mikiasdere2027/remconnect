@@ -57,7 +57,8 @@
     ['Access control', [['admins', 'Admin management', 'lock']]],
     ['People', [['applications', 'Applications', 'file'], ['agents', 'Agent directory', 'users'], ['roles', 'Roles & requests', 'brief'], ['bank', 'Assessments', 'clip'], ['screening', 'Screening questions', 'mic']]],
     ['Learning', [['courses', 'Courses', 'cap'], ['tracks', 'Tracks', 'list']]],
-    ['Network', [['connections', 'Agent connections', 'pulse'], ['netsettings', 'Network settings', 'gear']]]
+    ['Network', [['connections', 'Agent connections', 'pulse'], ['netsettings', 'Network settings', 'gear']]],
+    ['Sales', [['crm', 'Lead pipeline', 'inbox']]]
   ];
   const TITLES = { overview: 'Overview', assessments: 'Assessments', learning: 'Learning', network: 'Network', leads: 'Leads', trends: 'Trends', profile: 'My profile' };
   SIDE.forEach(g => g[1].forEach(([id, l]) => { if (!TITLES[id]) TITLES[id] = l; }));
@@ -481,7 +482,7 @@
 
   /* ---------- LEADS ---------- */
   function leads() {
-    return page('Leads') + `<div class="fx">
+    return page('Leads') + `<a class="pipe-cta" href="#crm"><span><b>Lead pipeline</b><small>Work leads stage by stage: board, notes and follow-ups</small></span><span class="go">Open pipeline →</span></a><div class="fx">
       ${box('fa hl-card', headline({
         label: 'Leads', value: 0, tag: tagPill('0 added this period', C.gray),
         sub: `${pd('0% qualified', 'amber')} 0 qualified · 0 not`,
@@ -549,7 +550,8 @@
   const profile = () => page('My profile') + card('Account', `<div style="display:flex;gap:18px;align-items:center"><span class="avatar" style="width:64px;height:64px;font-size:24px">${session.email[0].toUpperCase()}</span><div><h3>${session.name}</h3><p class="muted" style="margin:4px 0 0">${session.email} · <span class="chip">${session.role}</span></p></div></div>`);
   const placeholder = id => page(TITLES[id]) + `<section class="card2 placeholder2">${ic('gear', 30)}<h3>${TITLES[id]} is not built yet</h3><p>This screen is a placeholder in the prototype.</p><a class="btn-pill primary" href="#overview" style="display:inline-flex;padding:0 22px;margin-top:8px">Back to overview</a></section>`;
   const EXTRA = window.RC_SCREENS ? window.RC_SCREENS({ ic, box, boxH, statbox, ring, C, session, toast: m => toast(m), rerender: () => render() }) : { views: {}, handle() {} };
-  const VIEWS = { overview, assessments, learning, network, leads, trends, profile, ...EXTRA.views };
+  const CRM = window.RC_CRM && EXTRA.ui ? window.RC_CRM({ ui: EXTRA.ui, session, toast: m => toast(m), rerender: () => render() }) : null;
+  const VIEWS = { overview, assessments, learning, network, leads, trends, profile, ...EXTRA.views, ...(CRM ? { crm: CRM.view } : {}) };
 
   /* ---------- router ---------- */
   const content = document.getElementById('content');
